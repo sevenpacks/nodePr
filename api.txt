@@ -1,0 +1,133 @@
+# Collection de requêtes Postman (format brut)
+
+## Authentification
+
+### Inscription
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123",
+  "role": "admin"
+}
+
+### Connexion
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+---
+
+## Clients
+
+### Créer un client
+POST http://localhost:5000/api/clients
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Client 1",
+  "email": "client1@mail.com"
+}
+
+### Lister les clients
+GET http://localhost:5000/api/clients
+Authorization: Bearer {{token}}
+
+### Détail d'un client
+GET http://localhost:5000/api/clients/{{clientId}}
+Authorization: Bearer {{token}}
+
+### Modifier un client
+PUT http://localhost:5000/api/clients/{{clientId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Client 1 modifié"
+}
+
+### Supprimer un client
+DELETE http://localhost:5000/api/clients/{{clientId}}
+Authorization: Bearer {{token}}
+
+---
+
+## Factures
+
+### Créer une facture
+POST http://localhost:5000/api/invoices
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "client": "{{clientId}}",
+  "amount": 1000,
+  "dueDate": "2026-03-10"
+}
+
+### Lister les factures
+GET http://localhost:5000/api/invoices
+Authorization: Bearer {{token}}
+
+### Détail d'une facture
+GET http://localhost:5000/api/invoices/{{invoiceId}}
+Authorization: Bearer {{token}}
+
+### Modifier une facture
+PUT http://localhost:5000/api/invoices/{{invoiceId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "paid"
+}
+
+### Supprimer une facture
+DELETE http://localhost:5000/api/invoices/{{invoiceId}}
+Authorization: Bearer {{token}}
+
+---
+
+## Actions de recouvrement
+
+### Créer une action
+POST http://localhost:5000/api/recovery
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "invoice": "{{invoiceId}}",
+  "actionType": "call",
+  "description": "Appel téléphonique au client"
+}
+
+### Lister les actions
+GET http://localhost:5000/api/recovery
+Authorization: Bearer {{token}}
+
+### Détail d'une action
+GET http://localhost:5000/api/recovery/{{recoveryId}}
+Authorization: Bearer {{token}}
+
+### Modifier une action
+PUT http://localhost:5000/api/recovery/{{recoveryId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "description": "Relance par email"
+}
+
+### Supprimer une action
+DELETE http://localhost:5000/api/recovery/{{recoveryId}}
+Authorization: Bearer {{token}}
+
+---
+
+Remplacez {{token}}, {{clientId}}, {{invoiceId}}, {{recoveryId}} par les valeurs réelles obtenues lors des tests.
